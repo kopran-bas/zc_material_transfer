@@ -1,0 +1,24 @@
+specVersion: "3.1"
+metadata:
+  name: zcmaterialtransfer
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          destination: BAS_CONNECT_NEW
+          url: https://my430786.s4hana.cloud.sap
+          scp: true
+          authenticationType: reentranceTicket
+        app:
+          name: ZC_MAT_TRANSFE
+          package: ZMM_MATERIAL_TRANSFER
+          transport: D0OK901221
+        exclude:
+          - /test/
